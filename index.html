@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LION HVAC stock list</title>
+<title>HP partner stock list</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
@@ -21,6 +21,39 @@ button,input,select{font:inherit;color:inherit}
 </head>
 <body>
 
+<style>
+#login{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--sea)}
+#login[hidden],#app[hidden]{display:none}
+.card{width:min(400px,100%);background:var(--card);border-radius:16px;padding:28px;box-shadow:0 10px 30px #0002}
+.card .logo{margin:0 auto 18px}
+.card h2{margin:0 0 4px;font-size:24px;font-weight:800;text-align:center}
+.card p{margin:0 0 18px;color:var(--mute);text-align:center;font-size:15px}
+.card label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+.card input{width:100%;min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.card button{width:100%;min-height:46px;margin-top:18px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:800;font-size:16px;cursor:pointer}
+.card button:disabled{opacity:.6;cursor:wait}
+#admin{margin-top:36px}#admin h2{font-size:24px;margin:0 0 4px}#admin td,#admin th{text-align:left}#admin .rm{border:1px solid #d62020;color:#d62020;background:none;border-radius:8px;padding:6px 12px;cursor:pointer}
+#lerr{color:#d62020;font-size:14px;min-height:20px;margin-top:10px;text-align:center}
+.help{font-size:13px;color:var(--mute);text-align:center;margin-top:14px}
+.who{font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:8px}
+.who button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;cursor:pointer}
+</style>
+<section id="login" hidden>
+  <form class="card" id="lform" autocomplete="on">
+    <img class="logo" src="https://cdn.shopify.com/s/files/1/0081/8213/6898/files/logo_5c891b4c-00cf-40d8-8bad-9d1099fe6bd1.png?width=480" alt="HVAC Premium logo" width="480" height="189">
+    <h2 id="ltitle">Partner sign in</h2>
+    <p id="lsub">Sign in to see stock and partner pricing.</p>
+    <label for="lemail">Email</label>
+    <input id="lemail" type="email" autocomplete="username" required>
+    <label for="lpass">Password</label>
+    <input id="lpass" type="password" autocomplete="current-password" minlength="6" required>
+    <button id="lbtn" type="submit">Sign in</button>
+    <div id="lerr" role="alert"></div>
+    <div class="help" id="lswitch">New here? <a href="#" id="ltoggle">Create an account</a></div>
+    <div class="help">Forgot your password? Email <a href="mailto:shlomo@hvacpremium.com">shlomo@hvacpremium.com</a></div>
+  </form>
+</section>
+<div id="app" hidden>
 <style>
 header{background:var(--sea);padding:28px 0 22px}
 header .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
@@ -42,6 +75,7 @@ header p{margin:6px 0 0;color:var(--mute)}
       <div><b id="sItems">–</b><span>items in stock</span></div>
       <div><b id="sUnits">–</b><span>units on hand</span></div>
     </div>
+    <div class="who" style="flex-basis:100%"><span id="whoami"></span><button id="signout" type="button">Sign out</button></div>
   </div>
 </header>
 
@@ -52,6 +86,16 @@ header p{margin:6px 0 0;color:var(--mute)}
 .seg button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);border-radius:22px;cursor:pointer;display:flex;align-items:center;gap:8px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .sw{width:14px;height:14px;border-radius:50%;border:1px solid #0003;flex:none}
+.infobtn{min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);background:var(--card);border-radius:22px;cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:600}
+.infobtn[aria-expanded=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.infobtn .ic{width:24px;height:24px;border-radius:50%;background:var(--sea);color:var(--ink);display:grid;place-items:center;font-weight:800;font-style:italic;font-family:Georgia,serif}
+#info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+#info h2{margin:0 0 4px;font-size:22px}#info .lead{margin:0 0 14px;color:var(--mute)}
+.whs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.wh{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.wh h3{margin:0 0 6px;font-size:18px;display:flex;align-items:center;gap:10px}.whi{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none}.wh p{margin:8px 0 0;font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:10px;color:#fff}
+.t1{background:#1f8a4c}.t2{background:#c77d12}.t3{background:#5b6670}
 .find{display:flex;gap:10px;flex-wrap:wrap;margin-inline-start:auto}
 .find input,.find select{min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 .find input{width:160px}
@@ -60,6 +104,7 @@ header p{margin:6px 0 0;color:var(--mute)}
   <div class="wrap">
     <div class="seg" id="cats" aria-label="Product"></div>
     <div class="seg" id="fins" aria-label="Finish"></div>
+    <button type="button" id="infoBtn" class="infobtn" aria-expanded="false" aria-controls="info"><span class="ic">i</span>Warehouse info</button>
     <div class="find">
       <input id="q" type="search" inputmode="search" placeholder="Size, e.g. 12x12" aria-label="Search by size or SKU">
       <select id="wh" aria-label="Warehouse"><option value="">All warehouses</option></select>
@@ -89,6 +134,21 @@ tr:hover td{background:color-mix(in srgb,var(--sea) 40%,transparent)}
 </style>
 <main>
   <div class="wrap">
+    <section id="info" hidden>
+      <h2>Where your order ships from</h2>
+      <p class="lead">Each item shows how many are available in each of our three warehouses. Here is what each one means for timing.</p>
+      <div class="whs">
+        <div class="wh"><h3><img class="whi" src="data:image/webp;base64,UklGRnAFAABXRUJQVlA4IGQFAADwHgCdASpwAHAAPpE8mUglo6KhMbe7oLASCWVpq1juLT+/+vh+78MUqwz/eZPaDzvH9V4/CZAtFIQf8CHFUzsrkZz9IbsDdlYVyh/OfWQ/Ghak39/wIMY9yHBJXpbQQz7DFPXkbxZ0W6OMHVqtPU4GQfNRcQP3wF6wOqWCESzvwYaDggJ1ueutPMhhRyPSbduMgMvVHZ/fNcW2bz3WJsX483FVMhh3tmEsJdpC3Ah+/tiwWYjcQedQW8jLS+oQF7FqCfc85miNXmUD1lnzJWRC1VVWYXe4aNB4gShJC0ZzUiPR3kXzFyb1QpWBFtdLx3Ai7VfQFv+M5oprx3nrTUZ2AP75TGelAHMwge1/6TzJjClF8WaCY5U9aYir9CgCDSu0hkj0hEbaZteWF5b20YaoV7460znL2Y/bgqMUpcVQ/+fM4RtYRY9snQX55eJcxwy8XctJLuTGsVdTmQlYCQKdbeuf5/ErPw/KLDNdq/CSgR6kr6okyVuHsK8sEkzP/Tk6PCjOh0A4ImnbQw7WSqV1KvHAMiBnwDd1aHY/ncdAFhu9nWrTnTgh/+gwremcbfJipPwu524I1k9khEIvG6bhgVdA+VJ+qjrXih0S+zGClU9ceh0yywRVBcrBj/zSHcIU/dvbkaxa+xbUdypVj2sxPWR9BUU7gihh9gaqhgj02t28dTHFC8H4i4BpLgI58hngHYeDZUJ5yAkPSX06S38wrCiiDAwl71n0bXQ0rKjBmTccKEHy4W9SGFHqIA6RNTo6iBNORmtY+FrjeKmxqul07/ZShc7FqFC+1hKhcUP6RmWbwrIdEqDwREGcZ7kUYTjibBzvc3LPzeirJVQJIyMzMUbjvhLi3H8X72H/TFuwHg/85zK+QF3iSLRWlgbjBtplPF8lP6VVSIwifpNVz+g94Fooy8CHE47/WvDloT0z5WvMkltfN9XV6wK2nGLdsx9M7UcYM4q35nIH/I7mdtke2hPVg7h+XnQN3ZYWyXWZRwhbZaQ54FwqjWcUMkMrN+nPd8/T1WCIKPZspNO028OxHWD2afbEpMIPS+2VdkEZ3S/zkQ+7+Enu7L0t9sAH6TFfRxFj3fKZJo7dLZA+NzMEOGNa/ZKFn6eavlg26iXB0fPiFu1GUxqz/mT4tvF6Q5wl9RkPJsnDRldtmkp45E4vW0qawnH9nBDMH5bibvHyPlW/XCNNzKMkniAXcvJp7vs2m5bASv85VCvRlq9ZCo3vemftQwV4m6G1tb09k9kDh/d+C4V8RgjG6KLwAzQx/QR2hLPmBf0W2omOVfs1OQpPdiTTkW+8iBauQaNmIRod/S7aUEYXk8zBWEcbSXqraPnRJgfM0y4WHFGuYie8mIQuHrI4WkHuSZFu5Oel2q9HRhym5yYtbvv0YMnkG8ejen4NZYNWNtRkmFrF2P6T/Zx//6vhUQwAaa+0iLEsuVQCG6LNIVFGG1Vt+8+CVpeW/OmXabKhzg82HYVZQr2lG++jFGBW1gwiioKKvtD/k4+BTeoVslc4jpduBVV0iTM0Vow5QFh2ulEMR0eXzNoYLdAWl9FJkMzd5HxjdDa/ozM4xkiA1l24vtqQSJY5WJ7Unjq4qvxRZmH7q2+tMvRGCcjRraArz9IcUCe8UwLRsLHKlQlSg40M2KJK+n96gu0lkwJlgS1zY1l8HBy7cJ0hJ6DVmIXZHKrvNnza8zivN51LjuR864FZAg1KExdwNl9e6aZtlPTkuvyyacqjt8xPiORdAtDZK0ZrvgseglLUN4zu0X4VXFdbb0xFUb6642EXz4XxtKk0OvBGtrVMVUtA82rwvnRpSllgnMUApGPZemIyssAAAAA=" alt="" width="56" height="56">HP Middletown</h3><b class="tag t1">Ships same day</b>
+          <p>In stock at our main warehouse and ready to go. Orders placed here ship out the same day.</p>
+          <p>Delivery anywhere in New York is usually the next day, so you can expect your order in about 24 hours.</p></div>
+        <div class="wh"><h3><img class="whi" src="data:image/webp;base64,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" alt="" width="56" height="56">HP Montgomery</h3><b class="tag t2">In stock, plus transfer time</b>
+          <p>Our overstock warehouse. These items are in stock and ready to ship, but they're first transferred to Middletown.</p>
+          <p>That adds a few hours to a day or two before your order goes out.</p></div>
+        <div class="wh"><h3><img class="whi" src="data:image/webp;base64,UklGRvQEAABXRUJQVlA4IOgEAAAQHQCdASpwAHAAPm0skkWkIqGX2lY8QAbEoA1iO9+08WJ3P3K3d6gPxn/kPUA3AH8Y/sP7Ie/R6AP+v6gH9j6gD0APLU9kD9vfSYzR3+4drP+pyDFYHeXKgMq8UOkymdeTn6D9g/9aOsz+1Xsm/rcmt+sSCPlR2Vr0NBH10h6hONIs37YvE80W/lgHE/kcz6bSnazTOruli/LpLlnRpK84f/gFavSypzADiAm75mlKk27YdJw5klZUnvdb6hrJ1RaduKd8WK3O2mmqDpX427T9wgaekwVr2SruHVfAamK0dv/0gj+oekD6yask+zTLytIAAP7lbtwyFJb6/7TFGb/7fAthCh9P/m/021JfeSNT/v4QgLsG2f3Z1dtE6KB9VeIPPaWhZTXXA8Qw18lpmy6MTHCzWK5mln5ff3Ttyc/Ztx/WpMCO0DOkBqArFDiKLX3/9Xr827ea2lucpbBevvh9QGYC1Z2OYoZpcjuoxRVYoxP/8CPUcTFm+Al/7P0sXkaz3RzJDjZmsw3JRmmTsOS91lIQDf3X+V4IGUtaZ69ZcjdL30xtzBBGOYmQDa+2b0wwNbzM2IlBl8gTc3t+xTM9mTSQ+aBqKDb35vNf/ccrcr9PfHo4qXahTV6GhbmqWJnhlAYj3o1XOpqZ8eJvyMrt0i1bg/2GHoGzG6ziGF3aweQ8DoxAZb9nt5JzNQb91PpDCAj0lrBn0kdd/PH351X6XE1ZJbHi8D1NljaFR+CASPK+lvtDK8KoRVgEVxzAHm2erYK+1yHiqJ4vunSgpXdjzns0W82Q9h20m/Z5AuXutd5jZmdzfu755TW3a4g9dswx11yaRBM8x7CuCTxDTXJe9P2Oy8BR94UdqvagSDf9L5f28mq5v+1RiVwf6lKeGJPbhgb/Ld/hdNDvQtTfHIDYgUc5g5BXta7bGQb+5Ef1DLpv8v+JcBbiEQtCjb6ajjouLrqzY33wfHj7TmO9E9uVug8a6Tcm1kjSouUh5L8HNwIN9L10sY/rjSw8fKrlu0Vieqm0bFzwgYrGXHDoaOHOx/sZTfbX/0TYxzVBldRTNMC1hQjnovfBrU2kyWBffRSj6vvynf/9OfKGElXydjKzFNjw4/YXkCzJx0Rm0Tw82FvO9o025fZtHPa8Jt/tKk9BZUO5YntfdPw/WXInnUJ+au+13/900n3zc6tZWNBHkCh0BsJpLrtDu+IX8OzweJfLu2FRYU1PF4nG7S37ybzh3QAGjYt4ecPV9QBw8wW/VSTLiWQ7K7dsDDB0SRAwAPvHIP29iVVpGHrqt/g5+DXQGdYdyV1rj0f+LiW5rXa52rjlnQ7lrkNovAuDtbspDgbkJ8xxARBQEDnB7S9AhGgQu/OlKuiNbgyW5IhXu4PvbMtNla9U76HMp5NtKGmXAgix6y6eBwnoVOKM0biAtvxjjCE99AdVGdYJ5yv3x2VyFYD1QcD0fIs93ATVJkem6YorsbG+VwBzjokZQt+bcPL7bqgL8BWZjXjioOgM5J0VtBlAqVJYGxL8k7CTsNBpyaBbK3wjJ/dB9w/KCLKSZBe3/iHWyTcy7TSsF8enxGGoupi/12LJ9z605FRWsBsnkz/kydcgeqXqyoBTrDo0vyvMW9cf8sV9Hzzlh8gw5W2pzLd0uIW66R7lKPZMv/3trxk6nAAAAAAAAA==" alt="" width="56" height="56" style="background:#fff;border:1px solid var(--line)">Amazon stock</h3><b class="tag t3">Ships in about 2 days</b>
+          <p>This stock is held at Amazon. It's available for sale, and we can ship it to your warehouse or directly to your customer.</p>
+          <p>However, shipping speed and handling are not in our control. Orders usually take about 2 days to be fulfilled, and transit also takes longer since it doesn't ship from New York.</p></div>
+      </div>
+    </section>
     <div class="scroll">
       <table>
         <thead><tr id="head"></tr></thead>
@@ -96,9 +156,16 @@ tr:hover td{background:color-mix(in srgb,var(--sea) 40%,transparent)}
       </table>
     </div>
     <p class="foot" id="foot"></p>
+    <section id="admin" hidden>
+      <h2>Manage users</h2>
+      <p class="foot">Everyone who signed up. Remove anyone you don't recognize; they lose access right away.</p>
+      <div class="scroll"><table><thead><tr><th>Email</th><th>Signed up</th><th>Last sign-in</th><th></th></tr></thead><tbody id="urows"></tbody></table></div>
+    </section>
   </div>
 </main>
 
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -117,6 +184,7 @@ function setup(){
   $('fins').onclick=e=>{const b=e.target.closest('button');if(!b)return;fin=b.dataset.f;drawFins();render()};
   $('head').onclick=e=>{const t=e.target.closest('th');if(!t||t.dataset.k==='ph')return;const k=t.dataset.k;sort={k,dir:sort.k===k?-sort.dir:(k==='size'||k==='finish'||k==='sku'?1:-1)};render()};
   $('q').oninput=render;$('wh').onchange=render;
+  $('infoBtn').onclick=()=>{const open=$('info').hidden;$('info').hidden=!open;$('infoBtn').setAttribute('aria-expanded',open)};
   const d=new Date(D.updated);
   $('foot').textContent=`Stock as of ${d.toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}. Updated hourly. Only items with stock are listed.`;
   drawFins();render();
@@ -164,13 +232,64 @@ function imgUrl(code,sku,w,h){
 }
 const csv=t=>t.split('\n').filter(l=>l&&l[0]!=='#');
 const FIN={M:'Mill',W:'White',B:'Brown',K:'Black'};
-Promise.all(['stock.csv','images.csv'].map(f=>fetch(f+'?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}))).then(([st,im])=>{
-  const imgs={};csv(im).slice(1).forEach(l=>{const i=l.indexOf(',');imgs[l.slice(0,i)]=l.slice(i+1)});
-  const upd=(st.match(/^# updated (\S+)/m)||[])[1];
-  const items=csv(st).slice(1).map(l=>{const [sku,c,f,w,h,price,mid,mont,am]=l.split(',');
-    return {sku,cat:c==='S'?'Linear slot grille':'Louver',finish:FIN[f]||f,w:+w,h:+h,price:+price,stock:{'HP Middletown':+mid,'HP Montgomery':+mont,'AM warehouse':+am},img:imgUrl(imgs[sku],sku,+w,+h)}});
-  D={updated:upd,discount:0.20,warehouses:['HP Middletown','HP Montgomery','AM warehouse'],items};setup();
-}).catch(()=>{$('rows').innerHTML='<tr><td colspan="10" class="empty">Stock list could not load. Please refresh the page.</td></tr>'});
+const SB_URL='https://bapymznsauzvoabizopk.supabase.co';
+const SB_KEY='sb_publishable_yzZh3HO1TZNJra8TnK9W-Q_l60i2OoH';
+const sb=supabase.createClient(SB_URL,SB_KEY);
+let started=false;
+function showLogin(msg){$('app').hidden=true;$('login').hidden=false;$('lerr').textContent=msg||'';$('lbtn').disabled=false}
+async function loadData(session){
+  $('login').hidden=true;$('app').hidden=false;$('whoami').textContent=session.user.email||'';
+  try{
+    const r=await api(session,{action:'data'});
+    if(r.status===401){await sb.auth.signOut();return showLogin('Your session ended. Please sign in again.')}
+    if(!r.ok)throw 0;
+    const {stock:st,images:im,isOwner}=await r.json();
+    if(isOwner)loadUsers(session);
+    const imgs={};csv(im).slice(1).forEach(l=>{const i=l.indexOf(',');imgs[l.slice(0,i)]=l.slice(i+1)});
+    const upd=(st.match(/^# updated (\S+)/m)||[])[1];
+    const items=csv(st).slice(1).map(l=>{const [sku,c,f,w,h,price,mid,mont,am]=l.split(',');
+      return {sku,cat:c==='S'?'Linear slot grille':'Louver',finish:FIN[f]||f,w:+w,h:+h,price:+price,stock:{'HP Middletown':+mid,'HP Montgomery':+mont,'Amazon stock':+am},img:imgUrl(imgs[sku],sku,+w,+h)}});
+    D={updated:upd,discount:0.20,warehouses:['HP Middletown','HP Montgomery','Amazon stock'],items};
+    if(!started){started=true;setup()}else render();
+  }catch(e){$('rows').innerHTML='<tr><td colspan="10" class="empty">Stock list could not load. Please refresh the page.</td></tr>'}
+}
+let mode='in';
+function setMode(m){mode=m;const up=m==='up';
+  $('ltitle').textContent=up?'Create your account':'Partner sign in';
+  $('lsub').textContent=up?'Sign up with your work email and a password (6+ characters).':'Sign in to see stock and partner pricing.';
+  $('lbtn').textContent=up?'Sign up':'Sign in';
+  $('lpass').autocomplete=up?'new-password':'current-password';
+  $('lswitch').innerHTML=up?'Already have an account? <a href="#" id="ltoggle">Sign in</a>':'New here? <a href="#" id="ltoggle">Create an account</a>';
+  $('lerr').textContent='';}
+$('lswitch').addEventListener('click',e=>{if(e.target.id==='ltoggle'){e.preventDefault();setMode(mode==='in'?'up':'in')}});
+const api=(session,body)=>fetch(SB_URL+'/functions/v1/hp-stock',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+$('lform').addEventListener('submit',async e=>{
+  e.preventDefault();$('lbtn').disabled=true;$('lerr').textContent='';
+  const email=$('lemail').value.trim(),password=$('lpass').value;
+  if(mode==='up'){
+    const {data,error}=await sb.auth.signUp({email,password});
+    if(error)return showLogin(/registered|exists/i.test(error.message)?'That email already has an account. Sign in instead.':(error.message||'Could not sign up.'));
+    if(!data.session)return showLogin('Account created. Please sign in.');
+    api(data.session,{action:'notify'}).catch(()=>{});
+    $('lpass').value='';return loadData(data.session);
+  }
+  const {data,error}=await sb.auth.signInWithPassword({email,password});
+  if(error||!data.session)return showLogin('Email or password is incorrect.');
+  $('lpass').value='';loadData(data.session);
+});
+const dt=v=>v?new Date(v).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'—';
+async function loadUsers(session){
+  const r=await api(session,{action:'users'});if(!r.ok)return;
+  const {users}=await r.json();$('admin').hidden=false;
+  $('urows').innerHTML=users.map(u=>`<tr><td>${esc(u.email||'')}</td><td>${esc(dt(u.created))}</td><td>${esc(dt(u.last))}</td><td>${u.id===session.user.id?'(you)':`<button class="rm" data-id="${esc(u.id)}" data-email="${esc(u.email||'')}">Remove</button>`}</td></tr>`).join('');
+  $('urows').onclick=async e=>{const b=e.target.closest('.rm');if(!b)return;
+    if(b.dataset.confirm!=='1'){b.dataset.confirm='1';b.textContent='Click again to remove';return}
+    b.disabled=true;b.textContent='Removing…';
+    const rr=await api(session,{action:'remove',id:b.dataset.id});
+    if(rr.ok)b.closest('tr').remove();else{b.disabled=false;b.textContent='Failed, try again';b.dataset.confirm=''}};
+}
+$('signout').onclick=async()=>{await sb.auth.signOut();location.reload()};
+sb.auth.getSession().then(({data})=>data.session?loadData(data.session):showLogin());
 }
 </script>
 </body>
