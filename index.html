@@ -94,7 +94,7 @@ header p{margin:6px 0 0;color:var(--mute)}
 .infobtn .ic{width:24px;height:24px;border-radius:50%;background:var(--sea);color:var(--ink);display:grid;place-items:center;font-weight:800;font-style:italic;font-family:Georgia,serif}
 #info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
 #info h2{margin:0 0 4px;font-size:22px}#info .lead{margin:0 0 14px;color:var(--mute)}
-.whs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.whs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
 .wh{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
 .wh h3{margin:0 0 6px;font-size:18px;display:flex;align-items:center;gap:10px}.whi{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none}.wh p{margin:8px 0 0;font-size:15px}
 .tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:10px;color:#fff}
@@ -134,6 +134,44 @@ tr:hover td{background:color-mix(in srgb,var(--sea) 40%,transparent)}
 .fin{display:inline-flex;align-items:center;gap:8px}
 .empty{padding:40px;text-align:center;color:var(--mute)}
 .foot{margin-top:14px;font-size:14px;color:var(--mute)}
+@media (max-width:700px){
+.wrap{padding:0 14px}
+header{padding:18px 0 14px}
+.logo{width:130px;margin-bottom:10px}
+h1{font-size:28px}
+header p{font-size:14px}
+.stats{gap:20px}.stats b{font-size:22px}
+.who{justify-content:space-between}
+.bar{position:static;padding:10px 0}
+.bar .wrap{gap:8px}
+.seg{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.seg button{flex:none;min-height:40px;padding:0 12px}
+#cats{flex-wrap:wrap}#cats button{padding:0 12px 0 4px}
+.ti{width:30px;height:30px}
+.find{margin-inline-start:0;width:100%}
+.find input,.find select{flex:1 1 0;width:auto}
+.infobtn{min-height:40px}
+#info{padding:14px}
+main{padding:12px 0 36px}
+#stock,#stock tbody{display:block;background:none}
+#stock thead{display:none}
+#stock tr{display:grid;grid-template-columns:repeat(4,1fr);grid-template-areas:"ph size size price" "ph fn sku sku" "w1 w2 w3 tot";gap:6px 8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+#stock tr:hover td{background:none}
+#stock td{border:0;padding:0;white-space:normal;text-align:left}
+#stock td.ph{grid-area:ph;width:auto}
+#stock td.ph img{width:64px;height:64px}
+#stock td.size{grid-area:size;font-size:18px}
+#stock td.price{grid-area:price;text-align:right;font-size:17px}
+#stock td.fn{grid-area:fn;font-size:14px}
+#stock td.sku{grid-area:sku;font-size:12px;text-align:right;word-break:break-all}
+#stock td.w1{grid-area:w1}#stock td.w2{grid-area:w2}#stock td.w3{grid-area:w3}#stock td.tot{grid-area:tot}
+#stock td.w,#stock td.tot{background:var(--bg);border-radius:8px;padding:5px 4px;text-align:center;font-weight:700;font-size:16px;margin-top:4px}
+#stock td.w::before,#stock td.tot::before{content:attr(data-l);display:block;font-size:11px;font-weight:600;color:var(--mute)}
+#stock td.z{color:var(--mute);opacity:.6}
+#stock td.empty{grid-column:1/-1}
+#stock tr:has(td.empty){display:block}
+#admin td,#admin th{white-space:normal;font-size:14px;padding:8px}
+}
 </style>
 <main>
   <div class="wrap">
@@ -153,7 +191,7 @@ tr:hover td{background:color-mix(in srgb,var(--sea) 40%,transparent)}
       </div>
     </section>
     <div class="scroll">
-      <table>
+      <table id="stock">
         <thead><tr id="head"></tr></thead>
         <tbody id="rows"><tr><td colspan="10" class="empty">Loading stock…</td></tr></tbody>
       </table>
@@ -174,6 +212,7 @@ tr:hover td{background:color-mix(in srgb,var(--sea) 40%,transparent)}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SW={'Mill':'linear-gradient(135deg,#e9ecee,#a9b1b6)','White':'#fff','Brown':'#6b4423','Black':'#111'};
+const SHORT={'HP Middletown':'Middletown','HP Montgomery':'Montgomery','Amazon stock':'Amazon'};
 const money=n=>'$'+n.toFixed(2);
 let D=null,cat='Louver',fin='All',sort={k:'size',dir:1};
 
@@ -213,11 +252,11 @@ function render(){
   $('rows').innerHTML=list.length?list.map(i=>`<tr>
     <td class="ph">${i.img?`<img src="${esc(i.img)}" alt="" loading="lazy" width="56" height="56">`:''}</td>
     <td class="size">${i.w}″ × ${i.h}″</td>
-    <td><span class="fin"><span class="sw" style="background:${SW[i.finish]||'#ccc'}"></span>${esc(i.finish)}</span></td>
+    <td class="fn"><span class="fin"><span class="sw" style="background:${SW[i.finish]||'#ccc'}"></span>${esc(i.finish)}</span></td>
     <td class="sku">${esc(i.sku)}</td>
     <td class="price">${money(Math.round(i.price*p*100)/100)}</td>
-    ${D.warehouses.map(w=>{const n=i.stock[w]||0;return `<td class="${n>0?'':'z'}">${n>0?n:'—'}</td>`}).join('')}
-    <td class="tot">${tot(i)}</td></tr>`).join(''):`<tr><td colspan="${6+D.warehouses.length}" class="empty">No items in stock match this search.</td></tr>`;
+    ${D.warehouses.map((w,x)=>{const n=i.stock[w]||0;return `<td class="w w${x+1} ${n>0?'':'z'}" data-l="${esc(SHORT[w]||w)}">${n>0?n:'—'}</td>`}).join('')}
+    <td class="tot" data-l="Total">${tot(i)}</td></tr>`).join(''):`<tr><td colspan="${6+D.warehouses.length}" class="empty">No items in stock match this search.</td></tr>`;
   $('sItems').textContent=list.length;
   $('sUnits').textContent=list.reduce((s,i)=>s+tot(i),0).toLocaleString();
 }
