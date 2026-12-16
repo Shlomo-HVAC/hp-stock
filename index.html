@@ -229,7 +229,7 @@ function setup(){
   $('q').oninput=render;$('wh').onchange=render;
   $('infoBtn').onclick=()=>{const open=$('info').hidden;$('info').hidden=!open;$('infoBtn').setAttribute('aria-expanded',open);if(open)$('info').scrollIntoView({behavior:'smooth',block:'start'})};
   const d=new Date(D.updated);
-  $('foot').textContent=`Stock as of ${d.toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}. Updated hourly. Only items with stock are listed.`;
+  $('foot').textContent=`Stock as of ${d.toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}. Updated hourly. Louvers: only sizes in stock are listed. Linear slot grilles: all sizes are listed.`;
   drawFins();render();
 }
 function drawFins(){
@@ -242,7 +242,7 @@ function render(){
   const raw=$('q').value.trim().toLowerCase().replace(/["”]/g,'');
   const m=raw.match(/^(\d+)\s*(?:x|×|\*|\s)\s*(\d+)$/);
   const tot=i=>wh?i.stock[wh]||0:D.warehouses.reduce((s,w)=>s+(i.stock[w]||0),0);
-  let list=D.items.filter(i=>i.cat===cat&&(fin==='All'||i.finish===fin)&&tot(i)>0);
+  let list=D.items.filter(i=>i.cat===cat&&(fin==='All'||i.finish===fin)&&(i.cat==='Linear slot grille'||tot(i)>0));
   if(m)list=list.filter(i=>i.w==m[1]&&i.h==m[2]);
   else if(raw)list=list.filter(i=>i.sku.toLowerCase().includes(raw)||String(i.w)===raw||String(i.h)===raw);
   const k=sort.k,val=i=>k==='size'?i.w*1000+i.h:k==='total'?tot(i):k==='price'?i.price:k.startsWith('w:')?i.stock[k.slice(2)]||0:String(i[k]);
