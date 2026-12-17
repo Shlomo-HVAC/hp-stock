@@ -55,29 +55,36 @@ button,input,select{font:inherit;color:inherit}
 </section>
 <div id="app" hidden>
 <style>
-header{background:var(--sea);padding:28px 0 22px}
-header .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0}
-header p{margin:6px 0 0;color:var(--mute)}
+header{background:var(--sea);padding:10px 0;position:sticky;top:0;z-index:3;box-shadow:0 2px 8px #0000001a}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.brand{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 300px}
+@media (min-width:701px){header .wrap{flex-wrap:nowrap}header .hbtns,header .who{flex:none}}
+header .logo{width:110px;padding:5px 8px;margin:0;border-radius:8px}
+h1{font-size:24px;line-height:1.1;font-weight:800;margin:0}
+header p{margin:2px 0 0;color:var(--mute);font-size:13px}
+header .hbtns{margin-left:auto}
+header .infobtn{min-height:38px;font-size:15px;padding:0 14px 0 6px}
+header .infobtn .ic{width:22px;height:22px}
+header .who{margin-top:0}
 .logo{display:block;width:180px;height:auto;background:#fff;border-radius:10px;padding:8px 12px;margin-bottom:14px}
 </style>
 <header>
   <div class="wrap">
-    <div>
+    <div class="brand">
       <img class="logo" src="https://cdn.shopify.com/s/files/1/0081/8213/6898/files/logo_5c891b4c-00cf-40d8-8bad-9d1099fe6bd1.png?width=480" alt="HVAC Premium logo" width="480" height="189">
-      <h1>HVAC PREMIUM</h1>
-      <p>Stock list for LION HVAC: louvers and linear slot grilles. Prices shown are your partner price.</p>
+      <div><h1>HVAC PREMIUM</h1>
+      <p>Stock list for LION HVAC: louvers and linear slot grilles. Prices shown are your partner price.</p></div>
     </div>
     <div class="hbtns">
       <button type="button" id="prodBtn" class="infobtn" aria-expanded="false" aria-controls="pinfo"><span class="ic"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3h10M2 6h10M2 9h10M2 12h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>Product info</button>
       <button type="button" id="infoBtn" class="infobtn" aria-expanded="false" aria-controls="info"><span class="ic">i</span>Warehouse info</button>
     </div>
-    <div class="who" style="flex-basis:100%"><span id="whoami"></span><button id="signout" type="button">Sign out</button></div>
+    <div class="who"><span id="whoami"></span><button id="signout" type="button">Sign out</button></div>
   </div>
 </header>
 
 <style>
-.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.bar{position:sticky;top:var(--hh,0px);z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);border-radius:22px;cursor:pointer;display:flex;align-items:center;gap:8px}
@@ -93,7 +100,7 @@ header p{margin:6px 0 0;color:var(--mute)}
 #pinfo h2{margin:0 0 10px;font-size:22px}#pinfo h3{margin:18px 0 6px;font-size:18px;display:flex;align-items:center;gap:8px}#pinfo h3:first-of-type{margin-top:0}#pinfo p{margin:0 0 10px;max-width:760px}
 .note{border-left:4px solid #c77d12;background:var(--bg);border-radius:8px;padding:10px 14px;max-width:760px}
 .note b{display:block;margin-bottom:2px}
-#info,#pinfo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+#info,#pinfo{scroll-margin-top:calc(var(--hh,0px) + 130px);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
 #info h2{margin:0 0 4px;font-size:22px}#info .lead{margin:0 0 14px;color:var(--mute)}
 .whs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
 .wh{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
@@ -141,11 +148,16 @@ tr:hover td{background:color-mix(in srgb,var(--sea) 40%,transparent)}
 .foot{margin-top:14px;font-size:14px;color:var(--mute)}
 @media (max-width:700px){
 .wrap{padding:0 14px}
-header{padding:18px 0 14px}
-.logo{width:130px;margin-bottom:10px}
-h1{font-size:28px}
-header p{font-size:14px}
-.who{justify-content:space-between}
+header{padding:8px 0}
+header .wrap{gap:8px 10px}
+.brand{gap:10px}
+header .logo{width:76px;padding:4px 6px}
+h1{font-size:19px}
+header p{display:none}
+#whoami{display:none}
+header .who{margin-left:auto}
+header .hbtns{order:3;flex-basis:100%;margin-left:0;flex-wrap:nowrap}
+header .infobtn{min-height:34px;font-size:14px;flex:1;justify-content:center}
 .bar{position:static;padding:10px 0}
 .bar .wrap{gap:8px}
 .seg{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
@@ -158,7 +170,7 @@ header p{font-size:14px}
 .find{margin-inline-start:0;width:100%}
 .find input,.find select{flex:1 1 0;width:auto}
 .infobtn{min-height:40px}
-#info,#pinfo{padding:14px}
+#info,#pinfo{padding:14px;scroll-margin-top:calc(var(--hh,0px) + 10px)}
 main{padding:12px 0 36px}
 #stock,#stock tbody{display:block;background:none}
 #stock thead{display:none}
@@ -294,6 +306,7 @@ const SB_URL='https://bapymznsauzvoabizopk.supabase.co';
 const SB_KEY='sb_publishable_yzZh3HO1TZNJra8TnK9W-Q_l60i2OoH';
 const sb=supabase.createClient(SB_URL,SB_KEY);
 let started=false;
+{const hd=document.querySelector('header');const setH=()=>document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');new ResizeObserver(setH).observe(hd);setH();}
 function showLogin(msg){$('app').hidden=true;$('login').hidden=false;$('lerr').textContent=msg||'';$('lbtn').disabled=false}
 async function loadData(session){
   $('login').hidden=true;$('app').hidden=false;$('whoami').textContent=session.user.email||'';
